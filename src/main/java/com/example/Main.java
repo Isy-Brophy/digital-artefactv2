@@ -48,10 +48,7 @@ public class Main {
                     break;
 
                 case 4: // displays all the assignments in a chosen module
-                    Module chosenModule = manager.selectModule();
-                    if (chosenModule != null){
-                        chosenModule.displayAssignments();
-                    }
+                    manager.displayAssignmentsInAModule();
                     break;
 
                 case 5: // displays all of the assignments in all modules
