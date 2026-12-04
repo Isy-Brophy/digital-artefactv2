@@ -149,7 +149,7 @@ public class Manager {
     }
 
 
-    
+
     public Assignment selectAssignment(Module chosenModule){ // allows the user to select an assignment in a module
         if (chosenModule.getModuleAssignments().isEmpty()){
             System.out.println("There are no assignments in this module");
@@ -166,13 +166,13 @@ public class Manager {
 
                     // ensures the user chooses a valid number
                     while (num <= 0 || num > (chosenModule.getModuleAssignments().size())){
-                        System.out.println("Please choose a valid module number");
+                        System.out.println("Please choose a number corresponding to an assignment");
                         num = this.scanner.nextInt();
                         this.scanner.nextLine();
                     }
                     chosenAssignment = chosenModule.getModuleAssignments().get(num-1);
                 } catch (Exception e) {
-                    System.out.println("Please enter a valid number");
+                    System.out.println("Please enter a valid integer");
                     this.scanner.nextLine();
                 }
             }
@@ -183,9 +183,7 @@ public class Manager {
   
     public ArrayList<Module> getModulesList(){
         return this.modulesList;
-    }
-
-    
+    }  
 
     public  void updateStatus(){
         System.out.println("Choose the module that contains the assignment you want to update");
@@ -214,7 +212,7 @@ public class Manager {
         }
     }
     
-    public boolean isAssignments(Module theModule){
+    public boolean isAssignments(Module theModule){ // checks that the module has at least one assignment
         return !theModule.getModuleAssignments().isEmpty(); 
     }
     

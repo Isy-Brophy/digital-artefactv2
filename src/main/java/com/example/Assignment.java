@@ -5,23 +5,23 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.ResolverStyle;
 
 
-public class Assignment{
+public class Assignment extends NamedObject{
     // private means these attributes can only be accessed within the class and not by any other classes
-    private String title;
+    
     private  String deadline;
     private String priority;
     private String status;
     private Boolean completed;
 
     public Assignment (String title){
-        this.title = title;
+        super(title);
         this.status = "not started";
         this.completed = false;
 
     }
     
     public String getTitle(){
-        return title;
+        return getName();
     }
 
     public String getDeadline(){

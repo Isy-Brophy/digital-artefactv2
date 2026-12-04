@@ -425,9 +425,7 @@ public class testManager {
     public void testSelectAssignment(){
         String testInput = "1\n"; 
 
-
         java.io.InputStream origionalInput = System.in;
-
 
         try {
 
@@ -447,7 +445,93 @@ public class testManager {
         
         } finally {
         
+            System.setIn(origionalInput);
+        }
+    }
 
+    @Test //TC-Manager-018
+    public void testSelectAssignmentNoAssignemnts(){ 
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        java.io.PrintStream origionalOutput = System.out;
+
+        try {
+            System.setOut(new java.io.PrintStream(output)); 
+            Manager manager = new Manager();
+            //create module
+            Module chosenModule = new Module("coding", "123");
+
+            Assignment selectedAssignment = manager.selectAssignment(chosenModule);
+            String result = output.toString();
+            Assertions.assertTrue(result.contains("There are no assignments in this module"));
+        
+        } finally {
+        
+            System.setOut(origionalOutput);
+        }
+    }
+    // tests that selectAssignment can handle non integer inputs
+    @Test //TC-Manager-019
+    public void testSelectAssignmentNonIntegerInput(){
+        String testInput = "abc\n1\n"; 
+
+        java.io.InputStream origionalInput = System.in;
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        java.io.PrintStream origionalOutput = System.out;
+
+        try {
+
+            System.setIn(new ByteArrayInputStream(testInput.getBytes()));
+            System.setOut(new java.io.PrintStream(output)); 
+            Manager manager = new Manager();
+            //create module
+            Module chosenModule = new Module("coding", "123");
+            // create assignment and set all the attributes
+            Assignment theAssignment = new Assignment("java project");
+            theAssignment.setDeadline("01/01/2028");
+            theAssignment.setPriority("high");
+            chosenModule.addAssignment(theAssignment);
+
+            Assignment selectedAssignment = manager.selectAssignment(chosenModule);
+            String result = output.toString();
+            Assertions.assertTrue(result.contains("Please enter a valid integer"));
+         
+        
+        } finally {
+            System.setOut(origionalOutput);
+            System.setIn(origionalInput);
+        }
+    }
+
+        // tests that selectAssignment can handle an invalid input
+    @Test //TC-Manager-019
+    public void testSelectAssignmentNonInvalidInput(){
+        String testInput = "100\n1\n"; 
+
+        java.io.InputStream origionalInput = System.in;
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        java.io.PrintStream origionalOutput = System.out;
+
+        try {
+
+            System.setIn(new ByteArrayInputStream(testInput.getBytes()));
+            System.setOut(new java.io.PrintStream(output)); 
+            Manager manager = new Manager();
+            //create module
+            Module chosenModule = new Module("coding", "123");
+            // create assignment and set all the attributes
+            Assignment theAssignment = new Assignment("java project");
+            theAssignment.setDeadline("01/01/2028");
+            theAssignment.setPriority("high");
+            chosenModule.addAssignment(theAssignment);
+
+            Assignment selectedAssignment = manager.selectAssignment(chosenModule);
+            String result = output.toString();
+            Assertions.assertTrue(result.contains("Please choose a number corresponding to an assignment"));
+         
+        
+        } finally {
+            System.setOut(origionalOutput);
             System.setIn(origionalInput);
         }
     }
@@ -464,8 +548,7 @@ public class testManager {
         java.io.PrintStream origionalOutput = System.out;
         java.io.InputStream origionalInput = System.in;
         
-        System.setOut(new java.io.PrintStream(output));
-        System.setIn(new ByteArrayInputStream(testInput.getBytes()));
+        
         try {
             Manager manager = new Manager();
             manager.addNewModule();

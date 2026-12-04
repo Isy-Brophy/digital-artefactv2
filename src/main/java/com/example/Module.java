@@ -2,19 +2,19 @@ package com.example;
 
 import java.util.ArrayList;
 
-public class Module {
-    private String moduleName;
+public class Module extends NamedObject{
+    
     private String moduleCode;
     ArrayList<Assignment> moduleAssignments;
 
     public Module (String moduleName, String moduleCode){
-        this.moduleName = moduleName;
+        super(moduleName);
         this.moduleCode = moduleCode;
         this.moduleAssignments = new ArrayList<>();
     }
 
     public String getModuleName(){
-        return moduleName;
+        return getName();
     }
 
     public String getModuleCode(){
