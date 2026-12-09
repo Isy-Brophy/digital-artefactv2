@@ -29,8 +29,8 @@ public class ManagerTest {
     @Test // TC-Manager-002
     public void testInvalidMenuInput() {
 
-        String testInput = "10\n3\n"; // this is a invalid input that won't be accepted, so the user is prompted to
-                                      // enter a valid input which is accepted
+        String testInput = "100\n3\n"; // this is a invalid input that won't be accepted, so the user is prompted to
+                                       // enter a valid input which is accepted
         java.io.InputStream origionalInput = System.in;
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         java.io.PrintStream origionalOutput = System.out; // stores the origional output section
@@ -43,7 +43,7 @@ public class ManagerTest {
             String outputText = output.toString();
             // this checks that the input is equal to the expected output
             Assertions.assertEquals(3, result);
-            Assertions.assertTrue(outputText.contains("Please enter a number between 1-8"));
+            Assertions.assertTrue(outputText.contains("Please enter a number between 1-9"));
 
         } finally {
             System.setIn(origionalInput);
@@ -55,8 +55,8 @@ public class ManagerTest {
     @Test // TC-Manager-002
     public void testInvalidBoundaryMenuInput() {
 
-        String testInput = "0\n9\n4\n"; // testing the boundary invalid inputs, which shouldn't e accepted until the
-                                        // user enters a valid input
+        String testInput = "0\n10\n4\n"; // testing the boundary invalid inputs, which shouldn't be accepted until the
+                                         // user enters a valid input
         java.io.InputStream origionalInput = System.in;
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         java.io.PrintStream origionalOutput = System.out; // stores the origional output section
@@ -69,7 +69,7 @@ public class ManagerTest {
             String outputText = output.toString();
             // this checks that the input is equal to the expected output
             Assertions.assertEquals(4, result);
-            Assertions.assertTrue(outputText.contains("Please enter a number between 1-8"));
+            Assertions.assertTrue(outputText.contains("Please enter a number between 1-9"));
 
         } finally {
             System.setIn(origionalInput);
@@ -94,7 +94,7 @@ public class ManagerTest {
             String outputText = output.toString();
             // this checks that the input is equal to the expected output
             Assertions.assertEquals(3, result);
-            Assertions.assertTrue(outputText.contains("Please enter a valid number between 1-8"));
+            Assertions.assertTrue(outputText.contains("Please enter a valid number between 1-9"));
 
         } finally {
             System.setIn(origionalInput);

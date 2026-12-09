@@ -1,6 +1,10 @@
 package com.example;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Scanner;
 
 public class Manager {
@@ -22,15 +26,15 @@ public class Manager {
                 this.scanner.nextLine();
 
                 // checks if the users input is valid - it must be between 1 and 8
-                while (input <= 0 || input >= 9) {
-                    System.out.println("Please enter a number between 1-8");
+                while (input <= 0 || input >= 10) {
+                    System.out.println("Please enter a number between 1-9");
                     input = this.scanner.nextInt();
                     this.scanner.nextLine();
                 }
                 return input;
 
             } catch (Exception e) {
-                System.out.println("Please enter a valid number between 1-8");
+                System.out.println("Please enter a valid number between 1-9");
                 this.scanner.nextLine();
             }
 
@@ -235,6 +239,48 @@ public class Manager {
 
             }
         }
+    }
+
+    private int priorityOrder(String priority) {
+        if (priority.equals("high")) {
+            return 1;
+        } else if (priority.equals("medium")) {
+            return 2;
+        } else if (priority.equals("low")) {
+            return 3;
+        }
+        return 4;
+    }
+
+    public void displayAssignmentsByPriorityAndDeadline() {
+        String dateFormat = "dd/MM/uuuu"; // sets the allowed format - the uuuu means that it accounts for leap years
+                                          // and months having differet amounts of days
+        ArrayList<Assignment> assignments = new ArrayList<>();
+        for (Module module : this.modulesList) {
+            for (Assignment assignment : module.getModuleAssignments()) {
+                // checking whether the status is "completed"
+                boolean statusIsCompleted = "completed".equalsIgnoreCase(assignment.getStatus());
+                // adds the assignment to the assignments list if its not marked as done or has
+                // the status "completed"
+                if (!Boolean.TRUE.equals(assignment.getDone()) && !statusIsCompleted) {
+                    assignments.add(assignment);
+                }
+            }
+        }
+        assignments.sort(Comparator.comparingInt((Assignment assignment) -> priorityOrder(assignment.getPriority())));
+
+        if (assignments.isEmpty()) {
+            System.out.println("there are no uncompleted assignments");
+        } else {
+            for (int i = 0; i < assignments.size(); i++) {
+                Assignment assignment = assignments.get(i);
+                System.out.println((i + 1) + ". " + assignment.getTitle() + ": ");
+                System.out.println("   Deadline: " + assignment.getDeadline());
+                System.out.println("   Priority: " + assignment.getPriority());
+                System.out.println("   Status: " + assignment.getStatus());
+            }
+        }
+
     }
 
 }
