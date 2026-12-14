@@ -40,7 +40,6 @@ public class Module extends NamedObject {
                 System.out.println("   Deadline: " + theAssignment.getDeadline());
                 System.out.println("   Priority: " + theAssignment.getPriority());
                 System.out.println("   Status: " + theAssignment.getStatus());
-
             }
         }
     }

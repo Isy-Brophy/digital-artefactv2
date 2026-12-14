@@ -49,9 +49,9 @@ public class Manager {
         String moduleCode = this.scanner.nextLine();
         Module newModule = new Module(moduleName, moduleCode);
         this.modulesList.add(newModule);
-        System.out.println("=================================");
-        System.out.println("Module " + moduleName + "(" + moduleCode + ") has been added");
-        System.out.println("=================================");
+        System.out.println("");
+        System.out.println("---Module " + moduleName + "(" + moduleCode + ") has been added---");
+
         System.out.println(" ");
     }
 
@@ -59,11 +59,12 @@ public class Manager {
         if (this.modulesList.isEmpty()) {
             System.out.println("You have no modules, please add a module first");
         } else {
-
+            System.out.println("Modules:");
             for (int i = 0; i < this.modulesList.size(); i++) {
                 Module theModule = this.modulesList.get(i);
                 System.out.println((i + 1) + ". " + theModule.getModuleName() + " (" + theModule.getModuleCode() + ")");
             }
+
         }
 
     }
@@ -76,20 +77,21 @@ public class Manager {
             Module chosenModule = null;
             while (chosenModule == null) {
                 try { // allows for the code to handle the user entering a non integer
-                    System.out.println("Select a module");
                     displayAllModules();
+                    System.out.println("--------------------------------------------");
+                    System.out.print("Select a module: ");
                     int choose = this.scanner.nextInt();
                     this.scanner.nextLine();
                     // ensures the user chooses a valid number
                     while (choose <= 0 || choose > this.modulesList.size()) {
-                        System.out.println("Please choose a valid module number");
+                        System.out.println("Please choose a valid module number: ");
                         choose = this.scanner.nextInt();
                         this.scanner.nextLine();
                     }
 
                     chosenModule = this.modulesList.get(choose - 1);
                 } catch (Exception e) {
-                    System.out.println("Please enter a valid number in integer format");
+                    System.out.println("Please enter a valid number in integer format: ");
                     this.scanner.nextLine();
                 }
             }
@@ -104,14 +106,15 @@ public class Manager {
         // that module
         Module chosenModule = selectModule();
         if (chosenModule != null) {
-            System.out.println("Enter your assignment title: ");
+            System.out.println("");
+            System.out.print("Enter your assignment title: ");
             String theTitle = this.scanner.nextLine();
             Assignment newAssignment = new Assignment(theTitle);
 
             // adds the assignment to the chosen module's assignment list
             chosenModule.addAssignment(newAssignment);
 
-            System.out.println("Enter the assignment deadline in the format dd/mm/yyyy : ");
+            System.out.print("Enter the assignment deadline in the format dd/mm/yyyy : ");
 
             String theDeadline;
 
@@ -120,17 +123,18 @@ public class Manager {
                 theDeadline = this.scanner.nextLine();
             } while (newAssignment.isDateValid(theDeadline) != true);
 
-            System.out.println("Enter the priority: high/medium/low");
+            System.out.print("Enter the priority: high/medium/low: ");
             String thePriority;
 
             // ensures that the user can only enter a valid priority
             do {
                 thePriority = this.scanner.nextLine();
             } while (newAssignment.isPriorityValid(thePriority) != true);
-            System.out.println("=================================");
-            System.out.println("Assignment " + theTitle + " has been added to module " + chosenModule.getModuleName()
-                    + "(" + chosenModule.getModuleCode() + ")");
-            System.out.println("=================================");
+            System.out.println("");
+            System.out
+                    .println("---Assignment: " + theTitle + " has been added to Module: " + chosenModule.getModuleName()
+                            + "(" + chosenModule.getModuleCode() + ")---");
+
             System.out.println(" ");
 
         }
@@ -152,6 +156,7 @@ public class Manager {
                 Module theModule = this.modulesList.get(i);
                 System.out.println("Module: " + theModule.getModuleName() + " (" + theModule.getModuleCode() + ")");
                 theModule.displayAssignments();
+                System.out.println("");
             }
         }
     }
@@ -166,19 +171,20 @@ public class Manager {
             Assignment chosenAssignment = null;
             while (chosenAssignment == null) {
                 try { // allows for the code to handle the user entering a upon integer
-                    System.out.println("select an assignment");
+                    System.out.println("--------------------------------------------");
+                    System.out.println("select an assignment: ");
                     int num = this.scanner.nextInt();
                     this.scanner.nextLine();
 
                     // ensures the user chooses a valid number
                     while (num <= 0 || num > (chosenModule.getModuleAssignments().size())) {
-                        System.out.println("Please choose a number corresponding to an assignment");
+                        System.out.print("Please choose a number corresponding to an assignment: ");
                         num = this.scanner.nextInt();
                         this.scanner.nextLine();
                     }
                     chosenAssignment = chosenModule.getModuleAssignments().get(num - 1);
                 } catch (Exception e) {
-                    System.out.println("Please enter a valid integer");
+                    System.out.print("Please enter a valid integer: ");
                     this.scanner.nextLine();
                 }
             }
@@ -199,21 +205,20 @@ public class Manager {
             // allows the user to choose an assignment in the chosen module
             Assignment chosenAssignment = selectAssignment(chosenModule);
             if (chosenAssignment != null) {
-                System.out.println("Select an assignment that you want to update the status of");
+                System.out.print("Select an assignment that you want to update the status of");
 
-                System.out.println(
-                        "What would you like to change the status to? in progress/needs review/need assistance/completed");
+                System.out.print(
+                        "What would you like to change the status to? in progress/needs review/need assistance/completed: ");
                 String newStatus = this.scanner.nextLine();
 
                 // ensures that the user chooses a valid status
                 while (chosenAssignment.setStatus(newStatus) != true) {
-                    System.out.println(
-                            "Please choose a valid status? in progress/needs review/need assistance/completed");
+                    System.out.print(
+                            "Please choose a valid status? in progress/needs review/need assistance/completed: ");
                     newStatus = this.scanner.nextLine();
                 }
-                System.out.println("=================================");
-                System.out.println("Assignment updated sucessfully");
-                System.out.println("=================================");
+                System.out.println("---" + chosenAssignment.getTitle() + " updated sucessfully---");
+
             }
 
         }

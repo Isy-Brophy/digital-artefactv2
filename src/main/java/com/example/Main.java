@@ -11,9 +11,11 @@ public class Main {
         while (run == true) {
 
             try { // allows for the code to handle non integer inputs
-                System.out.println("=================================");
+                Thread.sleep(800);
+                System.out.println("===========================================");
                 System.out.println(" STUDENT ASSIGNMENT MANAGER");
-                System.out.println("=================================");
+                System.out.println("===========================================");
+                System.out.println("");
                 System.out.println("Please select an option:");
                 System.out.println("1. Add a new module");
                 System.out.println("2. View your modules");
@@ -25,8 +27,11 @@ public class Main {
                 System.out.println("8. View all assignments ordrered by priority");
                 System.out.println("9. Exit");
                 System.out.println("");
+                System.out.println("--------------------------------------------");
+                System.out.print("Choose an option (1-9):");
 
                 int input = manager.getMenuInput();
+                System.out.println("");
 
                 // handles the user choosing an option
                 switch (input) {
@@ -60,11 +65,11 @@ public class Main {
                         manager.viewUncompletedAssigments();
                         break;
 
-                    case 9: // displays all assignments in priority order
+                    case 8: // displays all assignments in priority order
                         manager.displayAssignmentsByPriorityAndDeadline();
                         break;
 
-                    case 8: // close the program
+                    case 9: // close the program
                         System.out.println("Shutting down the program, goodbye");
                         run = false;
                         break;
