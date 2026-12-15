@@ -310,7 +310,8 @@ public class ManagerTest {
             System.setOut(new java.io.PrintStream(output)); // sets the system output to the output variable
             Main.main(new String[] {});
             String result = output.toString();
-            Assertions.assertTrue(result.contains("Assignment java project has been added to module coding(123)"));
+            Assertions.assertTrue(
+                    result.contains("---Assignment: java project has been added to Module: coding(123)---"));
         } finally {
             // resets the inputs and outputs to the keyboard and terminal
             System.setIn(origionalInput);
@@ -503,8 +504,8 @@ public class ManagerTest {
     }
 
     // tests that selectAssignment can handle an invalid input
-    @Test // TC-Manager-019
-    public void testSelectAssignmentNonInvalidInput() {
+    @Test // TC-Manager-020
+    public void testSelectAssignmentInvalidInput() {
         String testInput = "100\n1\n";
 
         java.io.InputStream origionalInput = System.in;
@@ -536,7 +537,7 @@ public class ManagerTest {
 
     // tests that the updateStatus() method correctly updates the status of an
     // assignment if a valid status is entered
-    @Test // TC-Manager-031
+    @Test // TC-Manager-021
     public void updateStatusValidInput() {
 
         String testInput = "coding\n123\n1\njava project\n01/01/2028\nhigh\n1\n1\nneeds review\n";
@@ -555,7 +556,7 @@ public class ManagerTest {
             manager.displayAllAssignments();
             String result = output.toString();
             Assertions.assertTrue(result.contains("Choose the module that contains the assignment you want to update"));
-            Assertions.assertTrue(result.contains("Assignment updated sucessfully"));
+            Assertions.assertTrue(result.contains("updated sucessfully---"));
             Assertions.assertTrue(result.contains("Status: needs review"));
 
         } finally {
@@ -566,4 +567,95 @@ public class ManagerTest {
 
     }
 
+    // tests that updateStatus() deals with invalid status inputs
+    @Test // TC-Manager-022
+    public void updateStatusInvalidInput() {
+
+        String testInput = "coding\n123\n1\njava project\n01/01/2028\nhigh\n1\n1\nreview\nneeds review\n";
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        java.io.PrintStream origionalOutput = System.out;
+        java.io.InputStream origionalInput = System.in;
+
+        try {
+            System.setIn(new ByteArrayInputStream(testInput.getBytes()));
+            System.setOut(new java.io.PrintStream(output));
+            Manager manager = new Manager();
+            manager.addNewModule();
+            manager.addNewAssignment();
+            manager.updateStatus();
+            String result = output.toString();
+            Assertions.assertTrue(result
+                    .contains("Please choose a valid status? in progress/needs review/need assistance/completed: "));
+
+        } finally {
+            // resets the inputs and outputs to the keyboard and terminal
+            System.setIn(origionalInput);
+            System.setOut(origionalOutput);
+        }
+
+    }
+
+    @Test // TC-Manager-023
+    public void testviewUncompletedAssignmentsNoModules() {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        java.io.PrintStream origionalOutput = System.out;
+        try {
+            System.setOut(new java.io.PrintStream(output)); // sets the system output to the output variable
+            Manager manager = new Manager();
+            manager.viewUncompletedAssigments();
+            String result = output.toString();
+            Assertions.assertTrue(result.contains(
+                    "You don't have any modules and assignments, please add a module first and add your assignments"));
+
+        } finally {
+            System.setOut(origionalOutput);
+        }
+    }
+
+    @Test // TC-Manager-024
+    public void testviewUncompletedAssignmentsNoAssignments() {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        java.io.PrintStream origionalOutput = System.out;
+        try {
+            System.setOut(new java.io.PrintStream(output)); // sets the system output to the output variable
+            Manager manager = new Manager();
+            manager.viewUncompletedAssigments();
+            String result = output.toString();
+            Assertions.assertTrue(result.contains("You have no current assignments"));
+        } finally {
+            System.setOut(origionalOutput);
+        }
+
+    }
+
+    @Test // TC-Manager-025
+    public void testviewUncompletedAssignments() {
+
+        String testInput = "coding\n123\n1\njava project\n01/01/2028\nhigh\n1\npython project\n02/01/2028\nmedium\n1\n1\ncompleted\n";
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        java.io.PrintStream origionalOutput = System.out;
+        java.io.InputStream origionalInput = System.in;
+
+        try {
+            System.setIn(new ByteArrayInputStream(testInput.getBytes()));
+            System.setOut(new java.io.PrintStream(output));
+            Manager manager = new Manager();
+            manager.addNewModule();
+            manager.addNewAssignment();
+            manager.addNewAssignment();
+            manager.updateStatus();
+            manager.viewUncompletedAssigments();
+            String result = output.toString();
+            Assertions.assertTrue(result.contains("Module: coding (123)\n" + "2. python project: \n"
+                    + "   Deadline: 02/01/2028\n" + "   Priority: medium\n" + "   Status: not started"));
+
+        } finally {
+            // resets the inputs and outputs to the keyboard and terminal
+            System.setIn(origionalInput);
+            System.setOut(origionalOutput);
+        }
+
+    }
 }

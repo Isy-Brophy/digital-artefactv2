@@ -221,7 +221,8 @@ public class AssignmentTest {
 
     @Test // tests that the completed attribute is correctly updated if the status is set
           // to completed
-    public void testSetCompleted() { // TC-Assignment-011
+    // TC-Assignment-011
+    public void testSetCompleted() {
         Assignment theAssignment = new Assignment("java project");
         theAssignment.setStatus("completed");
         theAssignment.setDeadline("01/01/2028");
@@ -231,6 +232,7 @@ public class AssignmentTest {
 
     @Test // tests that the completed attribute is updated to true if the deadlines gone
           // and the user hasn't set the status to completed
+    // TC-Assignment-012
     public void testSetCompletedMissedDeadline() {
         Assignment theAssignment = new Assignment("java project");
         theAssignment.setStatus("in progress");
@@ -241,6 +243,7 @@ public class AssignmentTest {
 
     @Test // test that the completed attribute is set to false if the deadline attribute
           // is in the future and the user hasn't updated the status to completed
+    // TC-Assignment-013
     public void testSetCompletedNotCompleted() {
         Assignment theAssignment = new Assignment("java project");
         theAssignment.setStatus("in progress");

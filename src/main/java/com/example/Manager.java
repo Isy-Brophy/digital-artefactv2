@@ -239,7 +239,7 @@ public class Manager {
                     System.out.println("Module: " + theModule.getModuleName() + " (" + theModule.getModuleCode() + ")");
                     theModule.displayNotDoneAssignments();
                 } else {
-                    System.out.println("You have no assignments");
+                    System.out.println("You have no current assignments");
                 }
 
             }
